@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;      /* indigo-500 */
+  --color-primary-hover: #4f46e5; /* indigo-600 */
+  --color-primary-dark: #4338ca;  /* indigo-700 */
+  --color-accent: #10b981;        /* emerald-500 */
+  --bg-primary: #f9fafb;          /* gray-50 */
+  --bg-dark: #0f172a;             /* slate-950 */
+  --text-primary: #111827;        /* gray-900 */
+  --text-dark: #f3f4f6;           /* gray-100 */
+}
+
+/* Global base styles */
+@layer base {
+  :root {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  .dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  body {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Fix common light-mode overrides in dark mode */
+.dark .bg-white { @apply bg-gray-800; }
+.dark .text-gray-900 { @apply text-gray-100; }
+.dark .border-gray-200 { @apply border-gray-700; }
+.dark .bg-indigo-600 { @apply bg-indigo-500; }
+.dark .hover\:bg-indigo-700:hover { @apply hover:bg-indigo-600; }
